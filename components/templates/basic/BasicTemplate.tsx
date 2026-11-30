@@ -23,7 +23,7 @@ interface BasicTemplateProps {
 }
 
 export default function BasicTemplate({ data }: BasicTemplateProps) {
-  const { profile, services, galleryPhotos, serviceAreas, reviews } = data;
+  const { profile, services, galleryPhotos, serviceAreas, reviews, customSections } = data;
 
   const theme = profile.theme ? BASIC_THEMES[profile.theme] : null;
   const themeStyle = theme ? {
@@ -72,10 +72,9 @@ export default function BasicTemplate({ data }: BasicTemplateProps) {
 
       <BasicServices services={services} />
 
-      <BasicCustomSection
-        heading={profile.custom_section_heading}
-        body={profile.custom_section_body}
-      />
+      {customSections.map((section) => (
+        <BasicCustomSection key={section.id} heading={section.heading} body={section.body} />
+      ))}
 
       <BasicGallery reviews={reviews} />
 

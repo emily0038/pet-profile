@@ -19,7 +19,7 @@ interface FriendlyTemplateProps {
 }
 
 export default function FriendlyTemplate({ data }: FriendlyTemplateProps) {
-  const { profile, services, galleryPhotos, faqs, policies, reviews } = data;
+  const { profile, services, galleryPhotos, faqs, policies, reviews, customSections } = data;
 
   // Get hero images (category 'hero')
   const heroPhotos = galleryPhotos.filter(p => p.category === 'hero').slice(0, 3);
@@ -59,10 +59,9 @@ export default function FriendlyTemplate({ data }: FriendlyTemplateProps) {
           businessName={profile.business_name || profile.display_name}
         />
       )}
-      <FriendlyCustomSection
-        heading={profile.custom_section_heading}
-        body={profile.custom_section_body}
-      />
+      {customSections.map((section) => (
+        <FriendlyCustomSection key={section.id} heading={section.heading} body={section.body} />
+      ))}
       {reviews && reviews.length > 0 && (
         <FriendlyReviews reviews={reviews} />
       )}

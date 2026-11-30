@@ -131,6 +131,14 @@ export default async function PublicProfilePage({ params }: PageProps) {
         .eq('profile_id', profile.id)
         .order('"order"', { ascending: true })
 
+    // Load custom sections
+    const { data: customSections } = await supabase
+        .from('custom_sections')
+        .select('*')
+        .eq('profile_id', profile.id)
+        .eq('enabled', true)
+        .order('"order"', { ascending: true })
+
     // Get the template ID
     const templateId = profile.template_id;
 
@@ -156,6 +164,7 @@ export default async function PublicProfilePage({ params }: PageProps) {
         policies: policies || [],
         serviceAreas: serviceAreas || [],
         reviews: reviews || [],
+        customSections: customSections || [],
     };
 
     // Check if this is a custom domain (not a petsfriendz.com subdomain)

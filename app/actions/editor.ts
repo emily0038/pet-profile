@@ -2,6 +2,7 @@
 
 import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
+import { normalizeCustomSectionStyle } from '@/lib/templates/customSectionStyles'
 
 /**
  * Upload a photo to Supabase Storage and return the public URL
@@ -470,11 +471,15 @@ export async function updateContactSection(data: {
 }
 
 /**
- * Update custom section (free-text heading + body)
+ * Create or update a custom section (free-text heading + body, on/off)
  */
-export async function updateCustomSection(data: {
-  custom_section_heading?: string
-  custom_section_body?: string
+export async function saveCustomSection(data: {
+  id?: string
+  heading?: string
+  body?: string
+  enabled?: boolean
+  style?: string
+  image_url?: string | null // empty/null removes the image
 }) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
@@ -483,30 +488,146 @@ export async function updateCustomSection(data: {
     throw new Error('Not authenticated')
   }
 
-  const updateData: Record<string, string> = {
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('id')
+    .eq('user_id', user.id)
+    .single()
+
+  if (!profile) {
+    throw new Error('Profile not found')
+  }
+
+  const fields: Record<string, string | boolean | null> = {
     updated_at: new Date().toISOString()
   }
-
-  if (data.custom_section_heading !== undefined) {
-    updateData.custom_section_heading = data.custom_section_heading
+  if (data.heading !== undefined) fields.heading = data.heading
+  if (data.body !== undefined) fields.body = data.body
+  if (data.enabled !== undefined) fields.enabled = data.enabled
+  if (data.style !== undefined) fields.style = normalizeCustomSectionStyle(data.style)
+  if (data.image_url !== undefined) {
+    if (data.image_url && !data.image_url.startsWith('https://')) {
+      throw new Error('Invalid image URL')
+    }
+    fields.image_url = data.image_url || null
   }
 
-  if (data.custom_section_body !== undefined) {
-    updateData.custom_section_body = data.custom_section_body
-  }
+  let result
+  if (data.id) {
+    const { data: updated, error } = await supabase
+      .from('custom_sections')
+      .update(fields)
+      .eq('id', data.id)
+      .eq('profile_id', profile.id)
+      .select()
+      .single()
 
-  const { error } = await supabase
-    .from('profiles')
-    .update(updateData)
-    .eq('user_id', user.id)
+    if (error) {
+      throw new Error('Failed to update custom section: ' + error.message)
+    }
+    result = updated
+  } else {
+    // New sections go after the existing ones
+    const { data: last } = await supabase
+      .from('custom_sections')
+      .select('order')
+      .eq('profile_id', profile.id)
+      .order('order', { ascending: false })
+      .limit(1)
+      .maybeSingle()
 
-  if (error) {
-    throw new Error('Failed to update custom section: ' + error.message)
+    const { data: inserted, error } = await supabase
+      .from('custom_sections')
+      .insert({
+        heading: '',
+        body: '',
+        ...fields,
+        profile_id: profile.id,
+        order: last ? last.order + 1 : 0,
+        created_at: new Date().toISOString()
+      })
+      .select()
+      .single()
+
+    if (error) {
+      throw new Error('Failed to create custom section: ' + error.message)
+    }
+    result = inserted
   }
 
   revalidatePath('/editor')
 
-  return { success: true, timestamp: new Date().toISOString() }
+  return { success: true, customSection: result }
+}
+
+/**
+ * Delete a custom section
+ */
+export async function deleteCustomSection(sectionId: string) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (!user) {
+    throw new Error('Not authenticated')
+  }
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('id')
+    .eq('user_id', user.id)
+    .single()
+
+  if (!profile) {
+    throw new Error('Profile not found')
+  }
+
+  const { error } = await supabase
+    .from('custom_sections')
+    .delete()
+    .eq('id', sectionId)
+    .eq('profile_id', profile.id)
+
+  if (error) {
+    throw new Error('Failed to delete custom section: ' + error.message)
+  }
+
+  revalidatePath('/editor')
+
+  return { success: true }
+}
+
+/**
+ * Save the order sections appear in on the public page
+ * (keys like 'about' or 'custom:<id>'; see lib/templates/sectionOrder.ts)
+ */
+export async function updateSectionOrder(order: string[]) {
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  if (!user) {
+    throw new Error('Not authenticated')
+  }
+
+  if (
+    !Array.isArray(order) ||
+    order.length > 50 ||
+    order.some((key) => typeof key !== 'string' || key.length === 0 || key.length > 80)
+  ) {
+    throw new Error('Invalid section order')
+  }
+
+  const { error } = await supabase
+    .from('profiles')
+    .update({ section_order: order, updated_at: new Date().toISOString() })
+    .eq('user_id', user.id)
+
+  if (error) {
+    throw new Error('Failed to update section order: ' + error.message)
+  }
+
+  revalidatePath('/editor')
+
+  return { success: true }
 }
 
 /**

@@ -1,5 +1,7 @@
 // Template system types
 
+import type { CustomSectionStyle } from './customSectionStyles';
+
 export interface Profile {
   id: string;
   user_id: string;
@@ -20,8 +22,6 @@ export interface Profile {
   personal_tagline: string;
   tagline: string;
   about_business: string;
-  custom_section_heading: string;
-  custom_section_body: string;
 
   // Location
   service_area: string;
@@ -49,6 +49,9 @@ export interface Profile {
 
   // AI visibility
   llms_txt_content: string | null;
+
+  // Section order (null = template default); see lib/templates/sectionOrder.ts
+  section_order: string[] | null;
 
   created_at: string;
   updated_at: string;
@@ -107,6 +110,19 @@ export interface Policy {
   updated_at: string;
 }
 
+export interface CustomSection {
+  id: string;
+  profile_id: string;
+  heading: string;
+  body: string;
+  enabled: boolean;
+  style: CustomSectionStyle;
+  image_url: string | null;
+  order: number;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface ServiceArea {
   id: string;
   profile_id: string;
@@ -150,7 +166,8 @@ export interface TemplateData {
   faqs: FAQ[];
   policies: Policy[];
   serviceAreas: ServiceArea[];
-  reviews: Review[]
+  reviews: Review[];
+  customSections: CustomSection[];
 }
 
 export interface TemplateConfig {

@@ -18,7 +18,7 @@ const previewData: TemplateData = {
     address: '1234 Pearl St, Boulder, CO 80302',
     accepts_cats: true, accepts_dogs: true, max_weight: 100,
     booking_link: '', instagram_link: '', facebook_link: '', tiktok_link: '', twitter_link: '', google_business_link: '',
-    template_id: 'pro', theme: '', google_measurement_id: '', llms_txt_content: null, custom_section_heading: '', custom_section_body: '',
+    template_id: 'pro', theme: '', google_measurement_id: '', llms_txt_content: null, section_order: null,
     created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
   },
   services: [
@@ -80,6 +80,7 @@ const previewData: TemplateData = {
     { id: '3', profile_id: 'preview', name: 'Table Mesa', description: '', order: 3, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
     { id: '4', profile_id: 'preview', name: 'Gunbarrel', description: '', order: 4, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   ],
+  customSections: [],
   reviews: [
     { id: '1', profile_id: 'preview', pet_name: 'Atlas, German Shepherd', photo_url: 'https://cdn.pixabay.com/photo/2022/08/10/08/54/german-shepherd-7376655_1280.jpg', owner_name: 'Mark D.', review: 'Jake is incredible. Atlas needs serious exercise and structure, and these hikes have been a game-changer. He comes home calm and focused. You can tell Jake really knows what he’s doing.', order: 1, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
     { id: '2', profile_id: 'preview', pet_name: 'Luna, Border Collie', photo_url: 'https://cdn.pixabay.com/photo/2020/11/23/18/14/dog-5770580_1280.jpg', owner_name: 'Emily S.', review: 'Tails on Trails is worth every penny. Luna lives for hike days. The communication and photos are great, and I fully trust the safety standards.', order: 2, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },

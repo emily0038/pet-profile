@@ -18,7 +18,7 @@ const previewData: TemplateData = {
     accepts_cats: true, accepts_dogs: true, max_weight: 80,
     booking_link: '', instagram_link: 'https://instagram.com', facebook_link: 'https://facebook.com',
     tiktok_link: '', twitter_link: '', google_business_link: '',
-    template_id: 'bubbly', theme: '', google_measurement_id: '', llms_txt_content: null, custom_section_heading: '', custom_section_body: '',
+    template_id: 'bubbly', theme: '', google_measurement_id: '', llms_txt_content: null, section_order: null,
     created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
   },
   services: [
@@ -77,6 +77,7 @@ const previewData: TemplateData = {
     { id: '2', profile_id: 'preview', name: 'Midtown', description: '', order: 2, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
     { id: '3', profile_id: 'preview', name: 'Riverside', description: '', order: 3, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   ],
+  customSections: [],
   reviews: [
     { id: '1', profile_id: 'preview', pet_name: 'Maxwell, Australian Shepherd', photo_url: 'https://cdn.pixabay.com/photo/2017/02/22/18/58/dog-2090313_1280.jpg', owner_name: 'Jennifer S.', review: 'Paws & Play is amazing! Max absolutely loves it and gets so excited when I bring him.', order: 1, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
     { id: '2', profile_id: 'preview', pet_name: 'Milo, Frenchie', photo_url: 'https://cdn.pixabay.com/photo/2020/05/27/16/36/big-eyes-5227954_1280.jpg', owner_name: 'Mike C.', review: 'Paws & Play is the only daycare I trust. The staff truly knows Milo’s personality and needs. He comes home happy but calm—not overstimulated. I love the updates and how intentional they are about safety.', order: 2, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
