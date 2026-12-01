@@ -362,6 +362,144 @@
   opacity: 0.9;
 }
 
+/* ---------- Custom sections ----------
+   Four user-selectable looks. Default/Green/Spotlight use the template's
+   theme variables so they follow the chosen color theme; Holiday uses fixed
+   evergreen + red so it reads as a holiday look on any theme. */
+.custom-section-content h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.custom-section-content p {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  white-space: pre-line;
+  margin-bottom: 1rem;
+}
+
+.custom-section-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Default: warm cream, as before */
+.custom-section--default {
+  background: var(--warm-white);
+}
+
+/* Green: bold band matching the Service Area section */
+.custom-section--green {
+  background: var(--primary);
+}
+
+.custom-section--green .custom-section-content h2 {
+  color: white;
+}
+
+.custom-section--green .custom-section-content p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Holiday: soft abstract evergreen + red washes, a thin ribbon along the top */
+.custom-section--holiday {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 6% 14%, rgba(31, 107, 74, 0.17) 0, rgba(31, 107, 74, 0) 34%),
+    radial-gradient(circle at 95% 88%, rgba(178, 42, 52, 0.15) 0, rgba(178, 42, 52, 0) 32%),
+    radial-gradient(circle at 90% 8%, rgba(31, 107, 74, 0.1) 0, rgba(31, 107, 74, 0) 20%),
+    radial-gradient(circle at 10% 95%, rgba(178, 42, 52, 0.09) 0, rgba(178, 42, 52, 0) 18%),
+    #fffaf5;
+}
+
+.custom-section--holiday::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #1f6b4a 0%, #1f6b4a 42%, #b22a34 50%, #1f6b4a 58%, #1f6b4a 100%);
+}
+
+.custom-section--holiday .custom-section-content {
+  position: relative;
+}
+
+.custom-section--holiday .custom-section-content h2 {
+  color: #1f5a3f;
+}
+
+.custom-section--holiday .custom-section-content h2::after {
+  content: '';
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin-top: 0.75rem;
+  border-radius: 2px;
+  background: #b22a34;
+}
+
+.custom-section--holiday .custom-section-content p {
+  color: #5a4a47;
+}
+
+/* Spotlight: cream band with the text on a raised white card */
+.custom-section--spotlight {
+  background: var(--cream);
+}
+
+.custom-section--spotlight .custom-section-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem;
+  background: white;
+  border-radius: 20px;
+  border-top: 6px solid var(--accent);
+  box-shadow: 0 12px 40px var(--shadow);
+}
+
+@media (max-width: 968px) {
+  .custom-section--spotlight .custom-section-content {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* Optional image: text on the left, photo on the right (like About) */
+.custom-section-grid--image {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.custom-section-image {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  justify-self: end;
+  aspect-ratio: 4 / 5;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #ddd;
+  box-shadow: 0 8px 30px var(--shadow);
+}
+
+@media (max-width: 968px) {
+  /* Stack: text first, image below */
+  .custom-section-grid--image {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .custom-section-image {
+    max-width: 360px;
+    justify-self: center;
+  }
+}
+
 /* Mobile Responsiveness */
 @media (max-width: 968px) {
   .nav-container {

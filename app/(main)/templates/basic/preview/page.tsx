@@ -34,7 +34,7 @@ const previewData: TemplateData = {
     template_id: 'basic',
     theme: '',
     google_measurement_id: '',
-    llms_txt_content: null, custom_section_heading: '', custom_section_body: '',
+    llms_txt_content: null, section_order: null,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
   },
@@ -146,6 +146,7 @@ const previewData: TemplateData = {
     { id: '7', profile_id: 'preview', name: 'Northfield', description: 'Town center and Route 12 area', order: 7, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
     { id: '8', profile_id: 'preview', name: 'Waterbury', description: 'Village and surrounding communities', order: 8, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   ],
+  customSections: [],
   reviews: [
     { id: '1', profile_id: 'preview', pet_name: 'Max', photo_url: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=500&h=500&fit=crop', owner_name: 'Jennifer M.', review: "Lisa is amazing! Our dog Max absolutely loves her. She sends us photos every day and we can tell he's having a great time. Highly recommend!", order: 1, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
     { id: '2', profile_id: 'preview', pet_name: 'Buddy & Luna', photo_url: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=500&h=500&fit=crop', owner_name: 'Mike & Lisa T.', review: "Professional, reliable, and genuinely cares about animals. Lisa has been walking our two dogs for over a year and we couldn't be happier.", order: 2, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },

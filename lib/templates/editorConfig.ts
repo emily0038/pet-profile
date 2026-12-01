@@ -19,6 +19,16 @@ export interface TemplateEditorConfig {
   id: string;
   name: string;
 
+  // Whether the public template follows profiles.section_order, so the editor
+  // lets users drag sections into a new order (currently Pro only)
+  reorderable?: boolean;
+
+  // Whether the public template can style custom sections (see customSectionStyles.ts)
+  customSectionStyles?: boolean;
+
+  // Whether custom sections can have an image next to the text (Pro)
+  customSectionImages?: boolean;
+
   // Styling
   colors: {
     primary: string;
@@ -68,8 +78,9 @@ export interface TemplateEditorConfig {
     showDescription: boolean;
   };
 
-  // Custom section (never required): a free-text heading + body, rendered
-  // just below Services on the public page
+  // Custom sections (never required): free-text heading + body blocks users
+  // can add, switch on/off and delete. Templates without `reorderable` render
+  // them just below Services; Pro places them wherever the user drags them.
   customSection: {
     enabled: boolean;
   };
@@ -112,6 +123,9 @@ export interface TemplateEditorConfig {
 export const proTemplateConfig: TemplateEditorConfig = {
   id: 'pro',
   name: 'Professional',
+  reorderable: true,
+  customSectionStyles: true,
+  customSectionImages: true,
 
   colors: {
     primary: '#9185FF',
