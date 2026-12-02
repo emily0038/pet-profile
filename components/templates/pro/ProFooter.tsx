@@ -5,10 +5,11 @@ import { Profile, ServiceArea } from '@/lib/templates/types';
 interface ProFooterProps {
   profile: Profile;
   sections: string[];
+  blogHref?: string | null; // Set when the profile has published blog posts
   serviceAreas: ServiceArea[];
 }
 
-export default function ProFooter({ profile, sections, serviceAreas }: ProFooterProps) {
+export default function ProFooter({ profile, sections, serviceAreas, blogHref }: ProFooterProps) {
   const currentYear = new Date().getFullYear();
 
   // Format phone number for display
@@ -239,6 +240,23 @@ export default function ProFooter({ profile, sections, serviceAreas }: ProFooter
                   onMouseOut={(e) => (e.currentTarget.style.opacity = '0.9')}
                 >
                   Contact
+                </a>
+              </li>
+            )}
+            {blogHref && (
+              <li style={{ marginBottom: '0.75rem' }}>
+                <a
+                  href={blogHref}
+                  style={{
+                    color: 'white',
+                    textDecoration: 'none',
+                    opacity: 0.9,
+                    transition: 'opacity 0.3s',
+                  }}
+                  onMouseOver={(e) => (e.currentTarget.style.opacity = '1')}
+                  onMouseOut={(e) => (e.currentTarget.style.opacity = '0.9')}
+                >
+                  Blog
                 </a>
               </li>
             )}

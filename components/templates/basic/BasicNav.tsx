@@ -7,9 +7,10 @@ interface BasicNavProps {
   businessName: string;
   logoUrl?: string;
   sections: string[];
+  blogHref?: string | null; // Set when the profile has published blog posts
 }
 
-export default function BasicNav({ businessName, logoUrl, sections }: BasicNavProps) {
+export default function BasicNav({ businessName, logoUrl, sections, blogHref }: BasicNavProps) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -59,6 +60,11 @@ export default function BasicNav({ businessName, logoUrl, sections }: BasicNavPr
             </button>
           </li>
         ))}
+        {blogHref && (
+          <li>
+            <a href={blogHref} className="basic-nav__link basic-nav__link--blog">Blog</a>
+          </li>
+        )}
       </ul>
     </nav>
   );

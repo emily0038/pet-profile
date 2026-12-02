@@ -168,6 +168,8 @@ export interface TemplateData {
   serviceAreas: ServiceArea[];
   reviews: Review[];
   customSections: CustomSection[];
+  // Link to the profile's blog, or null when it has no published posts
+  blogHref: string | null;
 }
 
 export interface TemplateConfig {

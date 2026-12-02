@@ -7,9 +7,10 @@ interface ProNavProps {
   businessName: string;
   logoUrl?: string;
   sections: string[]; // Array of section IDs that exist on the page
+  blogHref?: string | null; // Set when the profile has published blog posts
 }
 
-export default function ProNav({ businessName, logoUrl, sections }: ProNavProps) {
+export default function ProNav({ businessName, logoUrl, sections, blogHref }: ProNavProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // Map section IDs to display names
@@ -61,6 +62,11 @@ export default function ProNav({ businessName, logoUrl, sections }: ProNavProps)
               </a>
             </li>
           ))}
+          {blogHref && (
+            <li>
+              <a href={blogHref} onClick={closeMenu} className="nav-blog-link">Blog</a>
+            </li>
+          )}
         </ul>
 
         <button className="mobile-menu-btn" onClick={toggleMenu} aria-label="Toggle menu">
