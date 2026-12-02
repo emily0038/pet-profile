@@ -23,7 +23,7 @@ interface BasicTemplateProps {
 }
 
 export default function BasicTemplate({ data }: BasicTemplateProps) {
-  const { profile, services, galleryPhotos, serviceAreas, reviews, customSections } = data;
+  const { profile, services, galleryPhotos, serviceAreas, reviews, customSections, blogHref } = data;
 
   const theme = profile.theme ? BASIC_THEMES[profile.theme] : null;
   const themeStyle = theme ? {
@@ -55,6 +55,7 @@ export default function BasicTemplate({ data }: BasicTemplateProps) {
         businessName={profile.business_name || profile.display_name}
         logoUrl={profile.logo_url}
         sections={sections}
+        blogHref={blogHref}
       />
 
       <BasicHero
@@ -84,7 +85,7 @@ export default function BasicTemplate({ data }: BasicTemplateProps) {
 
       <BasicContact profile={profile} />
 
-      <BasicFooter businessName={profile.business_name || profile.display_name} />
+      <BasicFooter businessName={profile.business_name || profile.display_name} blogHref={blogHref} />
     </div>
   );
 }

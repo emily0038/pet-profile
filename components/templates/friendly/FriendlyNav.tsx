@@ -6,9 +6,10 @@ interface FriendlyNavProps {
   businessName: string;
   logoUrl?: string;
   sections: string[];
+  blogHref?: string | null; // Set when the profile has published blog posts
 }
 
-export default function FriendlyNav({ businessName, logoUrl, sections }: FriendlyNavProps) {
+export default function FriendlyNav({ businessName, logoUrl, sections, blogHref }: FriendlyNavProps) {
   return (
     <nav className="friendly-nav">
       <div className="friendly-nav-logo">
@@ -31,6 +32,9 @@ export default function FriendlyNav({ businessName, logoUrl, sections }: Friendl
           <li><a href="#reviews">Reviews</a></li>
         )}
         <li><a href="#contact">Contact</a></li>
+        {blogHref && (
+          <li><a href={blogHref} className="friendly-nav-blog-link">Blog</a></li>
+        )}
         <li><a href="#contact" className="friendly-nav-book-btn">Book now</a></li>
       </ul>
     </nav>

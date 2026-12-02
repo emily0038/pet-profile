@@ -71,6 +71,21 @@
   opacity: 0.6;
 }
 
+/* Blog link: subtle outlined pill (pairs with the solid Book now pill) */
+.friendly-nav-links a.friendly-nav-blog-link {
+  padding: 8px 20px;
+  border: 1.5px solid var(--friendly-text-dark);
+  border-radius: 50px;
+  font-size: 14px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.friendly-nav-links a.friendly-nav-blog-link:hover {
+  opacity: 1;
+  background: var(--friendly-text-dark);
+  color: white;
+}
+
 .friendly-nav-book-btn {
   padding: 12px 28px;
   background: var(--friendly-text-dark);

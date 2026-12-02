@@ -84,6 +84,7 @@ const previewData: TemplateData = {
     { id: '4', profile_id: 'preview', name: 'Atwood', description: '', order: 4, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   ],
   customSections: [],
+  blogHref: null,
   reviews: [
     { id: '1', profile_id: 'preview', pet_name: 'Whiskers & Mittens', photo_url: 'https://cdn.pixabay.com/photo/2022/04/18/16/20/animal-7140980_1280.jpg', owner_name: 'Peter V.', review: "I've only been in San Francisco for a few months but the service is super easy to use and our sitter could not be nicer, more professional or more prompt. I receive updates about how the kitties are doing each day!", order: 1, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
     { id: '2', profile_id: 'preview', pet_name: 'Max', photo_url: 'https://cdn.pixabay.com/photo/2020/05/03/13/09/puppy-5124947_1280.jpg', owner_name: 'Jennifer M.', review: 'Sarah is amazing! Our dog Max absolutely loves her. She sends us photos every day and we can tell he\'s having a great time. The peace of mind knowing he\'s in good hands is priceless.', order: 2, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },

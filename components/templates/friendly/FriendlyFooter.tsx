@@ -5,9 +5,10 @@ import { Profile, Service } from '@/lib/templates/types';
 interface FriendlyFooterProps {
   profile: Profile;
   services: Service[];
+  blogHref?: string | null; // Set when the profile has published blog posts
 }
 
-export default function FriendlyFooter({ profile, services }: FriendlyFooterProps) {
+export default function FriendlyFooter({ profile, services, blogHref }: FriendlyFooterProps) {
   const businessName = profile.business_name || profile.display_name;
   const currentYear = new Date().getFullYear();
 
@@ -42,6 +43,7 @@ export default function FriendlyFooter({ profile, services }: FriendlyFooterProp
             <li><a href="#about">About</a></li>
             <li><a href="#reviews">Reviews</a></li>
             <li><a href="#contact">Contact</a></li>
+            {blogHref && <li><a href={blogHref}>Blog</a></li>}
           </ul>
         </div>
         {hasSocialLinks && (

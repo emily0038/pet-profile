@@ -81,6 +81,7 @@ const previewData: TemplateData = {
     { id: '4', profile_id: 'preview', name: 'Gunbarrel', description: '', order: 4, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   ],
   customSections: [],
+  blogHref: null,
   reviews: [
     { id: '1', profile_id: 'preview', pet_name: 'Atlas, German Shepherd', photo_url: 'https://cdn.pixabay.com/photo/2022/08/10/08/54/german-shepherd-7376655_1280.jpg', owner_name: 'Mark D.', review: 'Jake is incredible. Atlas needs serious exercise and structure, and these hikes have been a game-changer. He comes home calm and focused. You can tell Jake really knows what he’s doing.', order: 1, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
     { id: '2', profile_id: 'preview', pet_name: 'Luna, Border Collie', photo_url: 'https://cdn.pixabay.com/photo/2020/11/23/18/14/dog-5770580_1280.jpg', owner_name: 'Emily S.', review: 'Tails on Trails is worth every penny. Luna lives for hike days. The communication and photos are great, and I fully trust the safety standards.', order: 2, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },

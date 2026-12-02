@@ -17,7 +17,7 @@ interface ProTemplateProps {
 }
 
 export default function ProTemplate({ data }: ProTemplateProps) {
-  const { profile, services, galleryPhotos, faqs, policies, serviceAreas, reviews, customSections } = data;
+  const { profile, services, galleryPhotos, faqs, policies, serviceAreas, reviews, customSections, blogHref } = data;
 
   // Categorize photos
   const featuredPhotos = galleryPhotos.filter((p) => p.category === 'hero');
@@ -85,6 +85,7 @@ export default function ProTemplate({ data }: ProTemplateProps) {
         businessName={profile.business_name || profile.display_name}
         logoUrl={profile.logo_url || "/logo.svg"}
         sections={sections}
+        blogHref={blogHref}
       />
 
       <ProHero
@@ -96,7 +97,7 @@ export default function ProTemplate({ data }: ProTemplateProps) {
       {orderedKeys.map(renderSection)}
 
       {/* Footer */}
-      <ProFooter profile={profile} sections={sections} serviceAreas={serviceAreas} />
+      <ProFooter profile={profile} sections={sections} serviceAreas={serviceAreas} blogHref={blogHref} />
     </div>
   );
 }

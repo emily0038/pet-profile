@@ -7,9 +7,10 @@ interface BubblyNavProps {
   businessName: string;
   logoUrl: string;
   sections: string[];
+  blogHref?: string | null; // Set when the profile has published blog posts
 }
 
-export default function BubblyNav({ businessName, logoUrl, sections }: BubblyNavProps) {
+export default function BubblyNav({ businessName, logoUrl, sections, blogHref }: BubblyNavProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const sectionNames: Record<string, string> = {
@@ -55,6 +56,11 @@ export default function BubblyNav({ businessName, logoUrl, sections }: BubblyNav
               </a>
             </li>
           ))}
+          {blogHref && (
+            <li>
+              <a href={blogHref} onClick={closeMenu} className="bubbly-nav-blog-link">Blog</a>
+            </li>
+          )}
         </ul>
 
         <button className="bubbly-mobile-menu-btn" onClick={toggleMenu} aria-label="Toggle menu">

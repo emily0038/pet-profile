@@ -78,6 +78,7 @@ const previewData: TemplateData = {
     { id: '3', profile_id: 'preview', name: 'Riverside', description: '', order: 3, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   ],
   customSections: [],
+  blogHref: null,
   reviews: [
     { id: '1', profile_id: 'preview', pet_name: 'Maxwell, Australian Shepherd', photo_url: 'https://cdn.pixabay.com/photo/2017/02/22/18/58/dog-2090313_1280.jpg', owner_name: 'Jennifer S.', review: 'Paws & Play is amazing! Max absolutely loves it and gets so excited when I bring him.', order: 1, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
     { id: '2', profile_id: 'preview', pet_name: 'Milo, Frenchie', photo_url: 'https://cdn.pixabay.com/photo/2020/05/27/16/36/big-eyes-5227954_1280.jpg', owner_name: 'Mike C.', review: 'Paws & Play is the only daycare I trust. The staff truly knows Milo’s personality and needs. He comes home happy but calm—not overstimulated. I love the updates and how intentional they are about safety.', order: 2, created_at: new Date().toISOString(), updated_at: new Date().toISOString() },

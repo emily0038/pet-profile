@@ -5,9 +5,10 @@ import { Profile, ServiceArea } from '@/lib/templates/types';
 interface BubblyFooterProps {
   profile: Profile;
   serviceAreas: ServiceArea[];
+  blogHref?: string | null; // Set when the profile has published blog posts
 }
 
-export default function BubblyFooter({ profile, serviceAreas }: BubblyFooterProps) {
+export default function BubblyFooter({ profile, serviceAreas, blogHref }: BubblyFooterProps) {
   const currentYear = new Date().getFullYear();
 
     // Format phone number for display
@@ -166,6 +167,22 @@ export default function BubblyFooter({ profile, serviceAreas }: BubblyFooterProp
               >
                 Policies
               </a>
+              {blogHref && (
+                <a
+                  href={blogHref}
+                  style={{
+                    color: 'white',
+                    textDecoration: 'none',
+                    fontSize: '15px',
+                    opacity: 0.9,
+                    transition: 'opacity 0.3s',
+                  }}
+                  onMouseOver={(e) => (e.currentTarget.style.opacity = '1')}
+                  onMouseOut={(e) => (e.currentTarget.style.opacity = '0.9')}
+                >
+                  Blog
+                </a>
+              )}
             </div>
           </div>
         </div>

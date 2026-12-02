@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/utils/supabase/server';
 import { generateLlmsTxt } from '@/lib/llmsTxt';
-import { isSubdomainsEnabled } from '@/utils/url';
+import { getProfileSiteUrl } from '@/lib/profileSite';
 
 interface RouteParams {
   params: Promise<{
@@ -42,12 +42,7 @@ export async function GET(request: NextRequest, { params }: RouteParams) {
     .eq('profile_id', profile.id)
     .order('"order"', { ascending: true });
 
-  // On subdomains/custom domains the host alone identifies the profile
-  // (middleware already rewrote the request based on it). In local
-  // path-based dev, the host is generic (localhost:3000 for every
-  // profile), so the domain segment has to be appended explicitly.
-  const origin = `${request.nextUrl.protocol}//${request.headers.get('host') || ''}`;
-  const siteUrl = isSubdomainsEnabled() ? origin : `${origin}/${domain}`;
+  const siteUrl = getProfileSiteUrl(request, domain);
 
   const content = generateLlmsTxt(profile, services || [], serviceAreas || [], siteUrl);
 

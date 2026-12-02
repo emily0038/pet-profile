@@ -120,6 +120,20 @@
   color: var(--bubbly-primary);
 }
 
+/* Blog link: subtle outlined pill */
+.bubbly-nav-links a.bubbly-nav-blog-link {
+  padding: 6px 16px;
+  border: 2px solid var(--bubbly-primary);
+  border-radius: 999px;
+  color: var(--bubbly-primary);
+  transition: background 0.3s, color 0.3s;
+}
+
+.bubbly-nav-links a.bubbly-nav-blog-link:hover {
+  background: var(--bubbly-primary);
+  color: white;
+}
+
 .bubbly-mobile-menu-btn {
   display: none;
   background: none;
@@ -176,6 +190,12 @@
 
   .bubbly-nav-links.active {
     left: 0;
+  }
+
+  .bubbly-nav-links a.bubbly-nav-blog-link {
+    display: inline-block;
+    width: auto;
+    padding: 10px 32px;
   }
 
   .bubbly-mobile-menu-btn {

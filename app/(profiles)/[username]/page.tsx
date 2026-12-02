@@ -4,7 +4,7 @@ import { Metadata } from 'next'
 import { createClient } from '@/utils/supabase/server'
 import { getTemplateComponent } from '@/lib/templates/registry'
 import { TemplateData } from '@/lib/templates/types'
-import { getProfileUrl } from '@/utils/url'
+import { getProfileUrl, getProfileSubPath } from '@/utils/url'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 
 interface PageProps {
@@ -139,6 +139,13 @@ export default async function PublicProfilePage({ params }: PageProps) {
         .eq('enabled', true)
         .order('"order"', { ascending: true })
 
+    // Only link to the blog when there is at least one published post
+    const { count: publishedPostCount } = await supabase
+        .from('blog_posts')
+        .select('id', { count: 'exact', head: true })
+        .eq('profile_id', profile.id)
+        .eq('published', true)
+
     // Get the template ID
     const templateId = profile.template_id;
 
@@ -165,6 +172,7 @@ export default async function PublicProfilePage({ params }: PageProps) {
         serviceAreas: serviceAreas || [],
         reviews: reviews || [],
         customSections: customSections || [],
+        blogHref: publishedPostCount ? getProfileSubPath(profile.domain, '/blog') : null,
     };
 
     // Check if this is a custom domain (not a petsfriendz.com subdomain)

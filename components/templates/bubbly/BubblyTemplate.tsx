@@ -20,7 +20,7 @@ interface BubblyTemplateProps {
 }
 
 export default function BubblyTemplate({ data }: BubblyTemplateProps) {
-  const { profile, services, galleryPhotos, faqs, policies, serviceAreas, reviews, customSections } = data;
+  const { profile, services, galleryPhotos, faqs, policies, serviceAreas, reviews, customSections, blogHref } = data;
 
   // Get hero images (category 'hero')
   const heroPhotos = galleryPhotos.filter(p => p.category === 'hero').slice(0, 3);
@@ -53,6 +53,7 @@ export default function BubblyTemplate({ data }: BubblyTemplateProps) {
         businessName={profile.business_name || profile.display_name}
         logoUrl={profile.logo_url}
         sections={sections}
+        blogHref={blogHref}
       />
       <BubblyHero profile={profile} heroPhotos={heroPhotos} />
       <BubblyAbout profile={profile} aboutPhotos={aboutPhotos} />
@@ -68,7 +69,7 @@ export default function BubblyTemplate({ data }: BubblyTemplateProps) {
       <BubblyContact profile={profile} serviceAreas={serviceAreas} services={services} />
       {faqs && faqs.length > 0 && <BubblyFAQs faqs={faqs} />}
       {policies && policies.length > 0 && <BubblyPolicies policies={policies} />}
-      <BubblyFooter profile={profile} serviceAreas={serviceAreas} />
+      <BubblyFooter profile={profile} serviceAreas={serviceAreas} blogHref={blogHref} />
     </div>
   );
 }
